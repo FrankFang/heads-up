@@ -1,0 +1,6 @@
+{
+  "name": "heads-up",
+  "owner": { "name": "Frank Fang" },
+  "description": "The heads-up plugin: a side reviewer for Claude Code.",
+  "plugins": [{ "name": "heads-up", "source": "./" }]
+}
