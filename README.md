@@ -1,5 +1,10 @@
 # heads-up
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-6f42c1)](https://github.com/FrankFang/heads-up)
+
+English · [简体中文](README.zh-CN.md)
+
 A side observer for Claude Code. Every five answered turns it forks the session —
 the session's own model and prompt cache, so no second transcript is built — and
 asks a second pair of eyes whether there is **one thing about this session you
@@ -104,5 +109,9 @@ claude plugin validate .    # manifest, hooks, and the types it compiles
 ```
 
 The test file covers the trigger cadence, the cheap-silence path, both lengths of
-the card, the ratings, permanent blocking by topic, and the guard header on
-`chat`.
+the card, the ratings, permanent blocking by topic, the guard header on `chat`,
+and the card's button row staying horizontal.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
