@@ -2,10 +2,15 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-6f42c1)](https://github.com/FrankFang/heads-up)
+[![Last commit](https://img.shields.io/github/last-commit/FrankFang/heads-up)](https://github.com/FrankFang/heads-up/commits/main)
 
 [English](README.md) · 简体中文
 
 一个给 Claude Code 的旁路观察者。每五个已答复的回合，它会 fork 当前会话——用的是会话自己的模型和 prompt cache，不会重建第二份 transcript——让"第二双眼睛"判断：**这次会话里有没有一件你很可能还不知道的事**。留下来的那条会画成 prompt 上方的带边框卡片：
+
+## 为什么有这个项目
+
+Claude Code 有一个叫做 **You should know** 的内置插件，但一旦使用第三方 LLM，内置插件就无法开启，所以有了 heads-up：它是一个普通集市插件，能在会话所用的任何模型上工作。
 
 ## 安装
 

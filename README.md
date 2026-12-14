@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-6f42c1)](https://github.com/FrankFang/heads-up)
+[![Last commit](https://img.shields.io/github/last-commit/FrankFang/heads-up)](https://github.com/FrankFang/heads-up/commits/main)
 
 English · [简体中文](README.zh-CN.md)
 
@@ -10,6 +11,13 @@ the session's own model and prompt cache, so no second transcript is built — a
 asks a second pair of eyes whether there is **one thing about this session you
 probably do not know yet**. What survives is drawn as a bordered card above the
 prompt:
+
+## Why this exists
+
+Claude Code has a built-in plugin called **You should know**, but built-in
+plugins cannot be enabled once Claude Code is pointed at a third-party LLM.
+heads-up exists to fill that gap: it is an ordinary marketplace plugin, so it
+works on whatever model the session runs.
 
 ## Install
 
