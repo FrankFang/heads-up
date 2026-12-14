@@ -1,5 +1,5 @@
 import { expect, mock, test } from 'claude-code/testing'
-import type { On } from 'claude-code'
+import type { On, RenderNode } from 'claude-code'
 
 const BAND = {
   plugin: 'heads-up',
@@ -68,6 +68,25 @@ const settle = async () => {
   for (let i = 0; i < 200; i++) await Promise.resolve()
 }
 
+/**
+ * The `flexDirection` of the first Box holding a Button directly — the card's
+ * row of controls. Read structurally: the drawn tree also carries engine nodes
+ * with no props or children.
+ */
+const buttonRowDirection = (node: RenderNode): unknown => {
+  if (typeof node === 'string') return undefined
+  const n = node as { type?: unknown; props?: Record<string, unknown>; children?: RenderNode[] }
+  const kids = n.children ?? []
+  if (n.type === 'Box' && kids.some((k) => typeof k !== 'string' && k.type === 'Button')) {
+    return n.props?.flexDirection
+  }
+  for (const k of kids) {
+    const hit = buttonRowDirection(k)
+    if (hit !== undefined) return hit
+  }
+  return undefined
+}
+
 test('reviews once per 5 turns and shows the note', async ($, on) => {
   const forks = engine(on, JSON.stringify(NOTE))
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
@@ -107,6 +126,18 @@ test('more expands the note without a model call', async ($, on) => {
   await ui.press({ key: 'more' })
   expect(await ui.find({ text: /pruneSessions/ })).toBeDefined()
   expect(forks.length).toBe(1)
+  await ui.unmount()
+})
+
+test('the buttons sit in one horizontal row', async ($, on) => {
+  const forks = engine(on, JSON.stringify(NOTE))
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await $.tool.call({ tool: 'Bash', command: 'ls' })
+  for (let i = 1; i <= 5; i++) await $.turn.complete(turn(`t${i}`))
+  await settle()
+
+  const ui = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  expect(buttonRowDirection(await ui.drawn())).toBe('row')
   await ui.unmount()
 })
 

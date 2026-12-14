@@ -1,6 +1,6 @@
 {
   "name": "heads-up",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A side reviewer that forks the session every few turns and flags the one thing you might have missed, in a bordered card above the prompt — two lengths, ratings, and a memory of what you already know.",
   "author": {
     "name": "Frank Fang",

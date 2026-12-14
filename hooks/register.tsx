@@ -798,44 +798,44 @@ export const register: Register = (on) => {
         {rewriting ? (
           <Text dimColor>⠹ re-explaining…</Text>
         ) : (
-          <Box gap={1} flexWrap="wrap">
-            {isOpen ? (
-              <>
-                <Button key="understood" plain hotkey="1" onPress={act('understood')}>
-                  understood
-                </Button>
-                <Button key="chat" plain hotkey="2" onPress={act('chat')}>
-                  chat
-                </Button>
-                <Button key="not-relevant" plain hotkey="3" onPress={act('notRelevant')}>
-                  not relevant
-                </Button>
-                <Button key="not-helpful" plain hotkey="4" onPress={act('notHelpful')}>
-                  not helpful
-                </Button>
-                <Button key="fold" plain hotkey="b" onPress={act('fold')}>
-                  ‹ short
-                </Button>
-                <Button key="dismiss" plain hotkey="0" role="dismiss" onPress={act('dismiss')}>
-                  dismiss
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button key="more" plain hotkey="1" onPress={act('more')}>
-                  more
-                </Button>
-                <Button key="known" plain hotkey="2" onPress={act('known')}>
-                  known
-                </Button>
-                <Button key="chat" plain hotkey="3" onPress={act('chat')}>
-                  chat
-                </Button>
-                <Button key="dismiss" plain hotkey="0" role="dismiss" onPress={act('dismiss')}>
-                  dismiss
-                </Button>
-              </>
-            )}
+          // A list, not a fragment: `<>` is a column Box, which would stack the
+          // buttons inside this row one per line.
+          <Box flexDirection="row" gap={1} flexWrap="wrap">
+            {isOpen
+              ? [
+                  <Button key="understood" plain hotkey="1" onPress={act('understood')}>
+                    understood
+                  </Button>,
+                  <Button key="chat" plain hotkey="2" onPress={act('chat')}>
+                    chat
+                  </Button>,
+                  <Button key="not-relevant" plain hotkey="3" onPress={act('notRelevant')}>
+                    not relevant
+                  </Button>,
+                  <Button key="not-helpful" plain hotkey="4" onPress={act('notHelpful')}>
+                    not helpful
+                  </Button>,
+                  <Button key="fold" plain hotkey="b" onPress={act('fold')}>
+                    ‹ short
+                  </Button>,
+                  <Button key="dismiss" plain hotkey="0" role="dismiss" onPress={act('dismiss')}>
+                    dismiss
+                  </Button>,
+                ]
+              : [
+                  <Button key="more" plain hotkey="1" onPress={act('more')}>
+                    more
+                  </Button>,
+                  <Button key="known" plain hotkey="2" onPress={act('known')}>
+                    known
+                  </Button>,
+                  <Button key="chat" plain hotkey="3" onPress={act('chat')}>
+                    chat
+                  </Button>,
+                  <Button key="dismiss" plain hotkey="0" role="dismiss" onPress={act('dismiss')}>
+                    dismiss
+                  </Button>,
+                ]}
           </Box>
         )}
       </Box>
