@@ -1,11 +1,16 @@
 {
   "name": "heads-up",
+  "displayName": "Heads Up",
   "version": "0.2.1",
   "description": "A side reviewer that forks the session every few turns and flags the one thing you might have missed, in a bordered card above the prompt — two lengths, ratings, and a memory of what you already know.",
   "author": {
     "name": "Frank Fang",
     "email": "frankfang128@gmail.com"
   },
+  "homepage": "https://github.com/FrankFang/heads-up",
+  "repository": "https://github.com/FrankFang/heads-up",
   "license": "MIT",
+  "keywords": ["claude-code", "claude-code-plugin", "review", "side-observer", "mod"],
+  "icon": "./.claude-plugin/icon.png",
   "types": "./types/index.d.ts"
 }
